@@ -66,6 +66,15 @@ STATUS start_text_editor(Document* document)
         else if(strcmp(command,"print") == 0)
             print_document(document);
         
+        // delete
+        else if(strncmp(command, "delete ", 7) == 0){
+            int num_char = command[7] - '0';
+            printf("%d\n",num_char);
+            delete_char(document, num_char);
+        }
+
+
+
         
         else 
             printf("Unknown command\n");

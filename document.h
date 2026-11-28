@@ -34,5 +34,8 @@ STATUS insert_line(Document* document, char* text);
 // display the data
 void print_document(Document* document);
 
+// Delete characters
+STATUS delete_char(Document* document, int num_chars);
+
 
 #endif

@@ -78,3 +78,30 @@ void print_document(Document* document)
 
     printf("Cursor position: Line %d, Column %d\n",cur_lin_no,document->cur_pos);
 }
+
+STATUS delete_char(Document* document, int num_chars)
+{
+    // if document is empty
+    if(document->first_line == NULL){
+        printf("Error: No data in the document\n");
+        return e_failure;
+    }
+
+    // if wrong num_chars value
+    if((num_chars <= 0) || (num_chars > document->cur_pos)){
+        printf("Error: Invalid number of characters to be deleted\n");
+        return e_failure;
+    }
+
+    // deleting num_chars no. of characters from curr pos of cursor
+    int start = document->cur_pos - num_chars;
+    int len = strlen(document->cursor_line->line);
+
+    for(int i=start ; i <= len - num_chars ; i++){
+        document->cursor_line->line[i] = document->cursor_line->line[i + num_chars];
+    }
+
+    document->cur_pos = start;
+    
+    return e_success;
+}
