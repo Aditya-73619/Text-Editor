@@ -28,6 +28,7 @@ STATUS start_text_editor(Document* document)
 
     while(1)
     {
+        printf("----------------------\n");
         printf("\nEnter Command: ");
         fgets(command, sizeof(command), stdin);
         printf("\n");
@@ -68,9 +69,109 @@ STATUS start_text_editor(Document* document)
         
         // delete
         else if(strncmp(command, "delete ", 7) == 0){
-            int num_char = command[7] - '0';
-            printf("%d\n",num_char);
-            delete_char(document, num_char);
+            int num_char = atoi(command + 7);
+            
+            if(delete_char(document, num_char) == e_success)
+                printf("Characters delted succesfully\n");
+            else
+                printf("Error: Delete count too large\n");
+        }
+
+        // move_cursor left
+        else if(strcmp(command,"left") == 0){
+            if(move_left(document) == e_success)
+                printf("Cursor moved left successfully\n");
+            else 
+                printf("Error: Unable to move the cursor\n");
+        }
+
+        // move_cursor right
+        else if(strcmp(command,"right") == 0){
+            if(move_right(document) == e_success)
+                printf("Cursor moved right successfully\n");
+            else 
+                printf("Error: Unable to move the cursor\n");
+        }
+
+        // move_cursor sol (start of line)
+        else if(strcmp(command,"sol") == 0){
+            if(move_sol(document) == e_success)
+                printf("Cursor moved to the start of line successfully\n");
+            else
+                printf("Error: Unable to move the cursor\n");
+        }
+
+        // move_cursor eol (end of line)
+        else if(strcmp(command,"eol") == 0){
+            if(move_eol(document) == e_success)
+                printf("Cursor moved to the end of line successfully\n");
+            else
+                printf("Error: Unable to move the cursor\n");
+        }
+
+        // move_cursor sof (start of file)
+        else if(strcmp(command,"sof") == 0){
+            if(move_sof(document) == e_success)
+                printf("Cursor moved to the start of file successfully\n");
+            else    
+                printf("Error: Unable to move the cursor\n");
+        }
+
+        // move_cursor eof (end of file)
+        else if(strcmp(command,"eof") == 0){
+            if(move_eof(document) == e_success)
+                printf("Cursor moved to the end of file successfully\n");
+            else
+                printf("Error: Unable to move the cursor\n");
+            
+        }
+
+        // move_cursor up (by 1 line)
+        else if(strcmp(command,"up") == 0){
+            if(move_up(document) == e_success)
+                printf("Cursor moved up successfully\n");
+            else
+                printf("Error: Unable to move the cursor\n");
+        }
+
+        // move_cursor down (by 1 line)
+        else if(strcmp(command,"down") == 0){
+            if(move_down(document) == e_success)
+                printf("Cursor moved down successfully\n");
+            else
+                printf("Error: Unable to move the cursor\n");
+        }
+
+        // copy 
+        else if(strncmp(command,"copy ",5) == 0){
+            int start_pos, end_pos;
+
+            sscanf(command + 5, "%d %d" ,&start_pos, &end_pos);
+            
+            if(copy_text(document,start_pos,end_pos) == e_success)
+                printf("Text copied successfully\n");
+            else
+                printf("Error: Unable to copy the text\n");
+        }
+
+        // paste
+        else if(strcmp(command,"paste") == 0){
+            if(paste_text(document) == e_success)
+                printf("Text pasted successfully\n");
+            else
+                printf("Error: Unable to paste the text\n");
+        }
+
+        // cut
+        else if(strncmp(command,"cut ", 4) == 0){
+            int start_pos, end_pos;
+
+            sscanf(command + 4, "%d %d" , &start_pos, &end_pos);
+
+            if(cut_text(document, start_pos, end_pos) == e_success)
+                printf("Text cut is successfull\n");
+            else
+                printf("Error: Unable to cut the text\n");
         }
 
 
