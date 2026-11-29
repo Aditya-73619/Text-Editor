@@ -321,3 +321,28 @@ STATUS discard_redo_stack(Document* document)
 
     return e_success;
 }
+
+
+STATUS clear_history_stack(HistoryNode** stack_top)
+{
+    if(*stack_top == NULL)
+        return e_failure;   
+
+    HistoryNode* temp = *stack_top;
+
+    while(temp){
+        HistoryNode* next = temp->next;
+
+        for(int i=0; i < temp->line_count ;i++)                     // free each line
+            free(temp->lines[i]);
+
+        free(temp->lines);                                          // free 'lines' member
+        free(temp);                                                 // free node
+
+        temp = next;
+    }
+
+    *stack_top = NULL;
+
+    return e_success;
+}

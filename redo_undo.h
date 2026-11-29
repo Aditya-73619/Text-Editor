@@ -23,7 +23,7 @@ STATUS save_undo_state(Document* document);
 // undo operation
 STATUS undo(Document* document);
 
-// delete unnecessary snapshots from stack
+// delete unnecessary snapshots(node) from stack
 STATUS discard_undo_stack(Document* document);
 
 // save document info in redo stack
@@ -32,8 +32,11 @@ STATUS save_redo_state(Document* document);
 // redo operation
 STATUS redo(Document* document);
 
-// delete unnecessary snapshots from stack
+// delete unnecessary snapshots(node) from stack
 STATUS discard_redo_stack(Document* document);
+
+// Clear the whole undo/redo stack
+STATUS clear_history_stack(HistoryNode** stack_top);
 
 
 
