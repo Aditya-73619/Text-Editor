@@ -6,6 +6,7 @@
 #include "document.h"
 #include "cursor_navigations.h"
 #include "redo_undo.h"
+#include "file_ops.h"
 
 
 

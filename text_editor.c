@@ -38,6 +38,7 @@ STATUS start_text_editor(Document* document)
 
         // Exiting Text Editor
         if(strcmp(command,"exit") == 0){
+            close_file(document);
             printf("Exiting Text Editor...\n");
             break;
         }
@@ -256,9 +257,33 @@ STATUS start_text_editor(Document* document)
                 printf("Error: Unable to perform redo\n");
         }
 
+        // save <file_name>
+        else if(strncmp(command, "save ", 5) == 0){
+            char* file_name = command + 5;
 
+            if(save_file(document,file_name) == e_success)
+                printf("File saved successfully\n");
+            else
+                printf("Error: Unable to save file\n");
+        }
 
+        // open <file_name>
+        else if(strncmp(command, "open ", 5) == 0){
+            char* file_name = command + 5;
 
+            if(open_file(document,file_name) == e_success)
+                printf("File opened successfully\n");
+            else
+                printf("Error: Unable to open file\n");
+        }
+
+        // close 
+        else if(strcmp(command, "close") == 0){
+            if(close_file(document) == e_success)
+                printf("Document closed successfully\n");
+            else
+                printf("Error: Unable to close file\n");
+        }
 
 
         
