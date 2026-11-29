@@ -34,12 +34,13 @@ STATUS open_file(Document* document, char* file_name)
         return e_failure;
     }
 
+
     LineNode* d_temp = document->first_line;
 
     char buffer[1000];
 
+    // data copied form file to document
     while(fgets(buffer, sizeof(buffer), fptr) != NULL){
-
         buffer[strcspn(buffer, "\n")] = '\0';
 
         if(insert_line(document, buffer) == e_failure){
