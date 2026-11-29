@@ -225,3 +225,104 @@ STATUS cut_text(Document* document, int start_pos, int end_pos)
     return e_success;
 }
 
+STATUS find_text(Document* document, char* search_text)
+{
+    // if document empty
+    if(document->first_line == NULL){
+        printf("Error: Document is empty\n");
+        return e_failure;
+    }
+
+    // if search_text is empty
+    if(search_text[0] == '\0'){
+        printf("Error: Search text cannot be empty\n");
+        return e_failure;
+    }
+
+    LineNode* temp = document->first_line;
+    int line_no = 1;
+
+    while(temp){
+        char* col_pos = strstr(temp->line, search_text);
+
+        // text found
+        if(col_pos != NULL){
+            int col = col_pos - temp->line;
+
+            printf("Text found at line %d and column %d\n",line_no,col);
+
+            return e_success;
+        }
+
+        line_no++;
+        temp = temp->next;
+    }
+
+    printf("Text not found\n");
+    return e_failure;
+}
+
+STATUS replace_text(Document* document, char* old_text, char* new_text)
+{
+    // if document is empty
+    if(document->first_line == NULL){
+        printf("Error: Document is empty\n");
+        return e_failure;
+    }
+
+    // if new_text is empty
+    if(new_text == NULL){
+        printf("Error: Search_text cannot be empty\n");
+        return e_failure;
+    }
+
+
+    LineNode* temp = document->first_line;
+
+    while(temp){
+        char* pos = strstr(temp->line, old_text);
+
+        // text found
+        if(pos != NULL){
+            int start = pos - temp->line;
+            int line_len = strlen(temp->line);
+            int old_len = strlen(old_text);
+            int new_len = strlen(new_text);
+
+            int new_size = line_len - old_len + new_len;
+
+            char* updated_line = malloc(new_size + 1);
+
+            if(updated_line == NULL)                    // memory allocation validation
+                return e_failure;
+
+            // copy content before old text
+            strncpy(updated_line,temp->line, start);
+
+            // copy new text
+            strcpy(updated_line + start, new_text);
+
+            // copy remaining text (including '\0')
+            strcpy(updated_line + start + new_len, pos + old_len);
+
+            free(temp->line);
+            temp->line = updated_line;
+
+            // adjust cursor
+            if(document->cursor_line == temp){                      // if cursor is int current line
+                if(document->cur_pos > start)                       // if cursor pos is > start of old text
+                    document->cur_pos = start + new_len;            // move at end of new_text
+                else if(document->cur_pos >= start + old_len)       // if cursor pos is at last or beyond
+                    document->cur_pos += new_len - old_len;         // move at the end (\0)
+            }
+
+            printf("Text replacement Successful\n");
+            return e_success;
+        }
+
+        temp = temp->next;
+    }
+
+    printf("Text to replace not found\n");
+    return e_failure;
+}

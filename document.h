@@ -48,6 +48,11 @@ STATUS paste_text(Document* document);
 // cut the text
 STATUS cut_text(Document* document, int start_pos, int end_pos);
 
+// find the text
+STATUS find_text(Document* document, char* search_text);
+
+// replace the text
+STATUS replace_text(Document* document, char* old_text, char* new_text);
 
 
 

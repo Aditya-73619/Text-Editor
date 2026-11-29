@@ -28,8 +28,8 @@ STATUS start_text_editor(Document* document)
 
     while(1)
     {
-        printf("----------------------\n");
-        printf("\nEnter Command: ");
+        printf("-------------------------------\n");
+        printf("Enter Command: ");
         fgets(command, sizeof(command), stdin);
         printf("\n");
 
@@ -174,12 +174,31 @@ STATUS start_text_editor(Document* document)
                 printf("Error: Unable to cut the text\n");
         }
 
+        // find (find text)
+        else if(strncmp(command,"find ", 5) == 0)
+            find_text(document, command + 5);
+        
+        // replace (text replacement)
+        else if(strncmp(command,"replace ", 8) == 0){
+            char old_text[100];
+            char new_text[100];
+
+            sscanf(command + 8, "%99s %99s" , old_text, new_text);
+            
+            if(replace_text(document, old_text, new_text) == e_success)
+                printf("Text replacement is successful\n");
+            else
+                printf("Error: Unable to replace the text\n");
+        }
+
+
+
+
 
 
         
         else 
             printf("Unknown command\n");
-            
     }
 
     return e_success;
