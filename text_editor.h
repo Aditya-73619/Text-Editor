@@ -5,6 +5,7 @@
 #include "types.h"
 #include "document.h"
 #include "cursor_navigations.h"
+#include "redo_undo.h"
 
 
 

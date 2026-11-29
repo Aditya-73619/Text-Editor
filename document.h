@@ -3,6 +3,8 @@
 
 #include "types.h"
 
+struct stack;
+typedef struct stack HistoryNode;
 
 // DLL for lines(text)
 typedef struct node{
@@ -22,6 +24,8 @@ typedef struct{
     int cur_pos;                // stores the cursor's character position (column wise) in that line.
 
     char* clipboard;            // copied text
+
+    HistoryNode* undo_stack_top;
 
 }Document;
 

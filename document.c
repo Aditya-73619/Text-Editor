@@ -8,8 +8,12 @@ void initialize_document(Document* document)
     document->first_line = NULL;
     document->last_line = NULL;
     document->cursor_line = NULL;
-    document->clipboard = NULL;
+
     document->cur_pos = 0;
+    
+    document->clipboard = NULL;
+
+    document->undo_stack_top = NULL;
 }
 
 STATUS insert_line(Document* document, char* text)
