@@ -42,6 +42,7 @@ STATUS start_text_editor(Document* document)
             break;
         }
 
+        // display commands
         else if(strcmp(command,"help") == 0)
             display_help();
 
@@ -50,8 +51,10 @@ STATUS start_text_editor(Document* document)
             if(save_undo_state(document) == e_success){
                 if(insert_line(document, "") == e_success)
                     printf("Blank line inserted successfully\n");
-                else
+                else{
+                    discard_undo_stack(document);
                     printf("Error: Failed to insert blank line\n");
+                }
             }
             else
                 printf("Error: Unable to save undo state\n");
@@ -64,8 +67,10 @@ STATUS start_text_editor(Document* document)
             if(save_undo_state(document) == e_success){
                 if(insert_line(document,text) == e_success)
                     printf("Text inserted successfully\n");
-                else
+                else{
+                    discard_undo_stack(document);
                     printf("Error: Failed to insert Text\n");
+                }
             }
             else
                 printf("Error: Unable to save undo state\n");
@@ -82,8 +87,10 @@ STATUS start_text_editor(Document* document)
             if(save_undo_state(document) == e_success){
                 if(delete_char(document, num_char) == e_success)
                     printf("Characters delted succesfully\n");
-                else
+                else{
+                    discard_undo_stack(document);
                     printf("Error: Delete count too large\n");
+                }
             }
             else
                 printf("Error: Unable to save undo state\n");
@@ -171,8 +178,10 @@ STATUS start_text_editor(Document* document)
             if(save_undo_state(document) == e_success){
                 if(paste_text(document) == e_success)
                     printf("Text pasted successfully\n");
-                else
+                else{
+                    discard_undo_stack(document);    
                     printf("Error: Unable to paste the text\n");
+                }
             }
             else
                 printf("Error: Unable to save undo state\n");
@@ -187,8 +196,10 @@ STATUS start_text_editor(Document* document)
             if(save_undo_state(document) == e_success){
                 if(cut_text(document, start_pos, end_pos) == e_success)
                     printf("Text cut is successfull\n");
-                else
+                else{
+                    discard_undo_stack(document);
                     printf("Error: Unable to cut the text\n");
+                }
             }
             else
                 printf("Error: Unable to save undo state\n");
@@ -208,8 +219,10 @@ STATUS start_text_editor(Document* document)
             if(save_undo_state(document) == e_success){
                 if(replace_text(document, old_text, new_text) == e_success)
                     printf("Text replacement is successful\n");
-                else
+                else{
+                    discard_undo_stack(document);
                     printf("Error: Unable to replace the text\n");
+                }
             }
             else
                 printf("Error: Unable to save undo state\n");
@@ -222,6 +235,9 @@ STATUS start_text_editor(Document* document)
             else
                 printf("Error: Unable to perform undo\n");
         }
+
+
+
 
 
 

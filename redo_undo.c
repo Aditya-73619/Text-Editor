@@ -167,3 +167,22 @@ STATUS undo(Document* document)
 
     return e_success;
 }
+
+
+STATUS discard_undo_stack(Document* document)
+{
+    // if stack empty
+    if(document->undo_stack_top == NULL)
+        return e_failure;
+
+    HistoryNode* temp = document->undo_stack_top;
+    document->undo_stack_top = document->undo_stack_top->next;              // move top
+
+    for(int i=0; i < temp->line_count ; i++)                                // free each line
+        free(temp->lines[i]);
+
+    free(temp->lines);
+    free(temp);
+
+    return e_success;
+}

@@ -22,6 +22,9 @@ STATUS save_undo_state(Document* document);
 // undo operation
 STATUS undo(Document* document);
 
+// delete unnecessary snapshots from stack
+STATUS discard_undo_stack(Document* document);
+
 
 
 
