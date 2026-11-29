@@ -14,9 +14,10 @@ struct stack{
 };
 
 
+// save all data from document to undo/redo stack
+STATUS save_history_state(Document* document, HistoryNode** stack_top);
 
-
-
+// save document info in undo stack
 STATUS save_undo_state(Document* document);
 
 // undo operation
@@ -24,6 +25,9 @@ STATUS undo(Document* document);
 
 // delete unnecessary snapshots from stack
 STATUS discard_undo_stack(Document* document);
+
+// save document info in redo stack
+STATUS save_redo_state(Document* document);
 
 
 

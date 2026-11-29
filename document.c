@@ -5,6 +5,7 @@
 
 void initialize_document(Document* document)
 {
+    // Initializing all members of document
     document->first_line = NULL;
     document->last_line = NULL;
     document->cursor_line = NULL;
@@ -14,6 +15,7 @@ void initialize_document(Document* document)
     document->clipboard = NULL;
 
     document->undo_stack_top = NULL;
+    document->redo_stack_top = NULL;
 }
 
 STATUS insert_line(Document* document, char* text)

@@ -17,15 +17,16 @@ typedef struct node{
 
 // Document info
 typedef struct{
-    LineNode* first_line;       // first line
-    LineNode* last_line;        // last line
-    LineNode* cursor_line;      // points to the line where the cursor is currently present
+    LineNode* first_line;           // first line
+    LineNode* last_line;            // last line
+    LineNode* cursor_line;          // points to the line where the cursor is currently present
 
-    int cur_pos;                // stores the cursor's character position (column wise) in that line.
+    int cur_pos;                    // stores the cursor's character position (column wise) in that line.
 
-    char* clipboard;            // copied text
+    char* clipboard;                // copied text
 
-    HistoryNode* undo_stack_top;
+    HistoryNode* undo_stack_top;    // undo stack
+    HistoryNode* redo_stack_top;    // redo stack
 
 }Document;
 

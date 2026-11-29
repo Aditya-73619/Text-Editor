@@ -5,7 +5,7 @@
 
 
 
-STATUS save_undo_state(Document* document)
+STATUS save_history_state(Document* document, HistoryNode** stack_top)
 {
     HistoryNode* new_node = malloc(sizeof(HistoryNode));
 
@@ -78,8 +78,8 @@ STATUS save_undo_state(Document* document)
 
 
     // push new_node onto stack top
-    new_node->next = document->undo_stack_top;
-    document->undo_stack_top = new_node;
+    new_node->next = *stack_top;
+    *stack_top = new_node;
 
 
     return e_success;
@@ -168,6 +168,13 @@ STATUS undo(Document* document)
     return e_success;
 }
 
+STATUS save_undo_state(Document* document)
+{
+    if(save_history_state(document, &document->undo_stack_top) == e_failure)
+        return e_failure;
+
+    return e_success;
+}
 
 STATUS discard_undo_stack(Document* document)
 {
@@ -183,6 +190,15 @@ STATUS discard_undo_stack(Document* document)
 
     free(temp->lines);
     free(temp);
+
+    return e_success;
+}
+
+
+STATUS save_redo_state(Document* document)
+{
+    if(save_history_state(document, &document->redo_stack_top) == e_failure)
+        return e_failure;
 
     return e_success;
 }
