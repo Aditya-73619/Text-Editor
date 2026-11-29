@@ -29,6 +29,12 @@ STATUS discard_undo_stack(Document* document);
 // save document info in redo stack
 STATUS save_redo_state(Document* document);
 
+// redo operation
+STATUS redo(Document* document);
+
+// delete unnecessary snapshots from stack
+STATUS discard_redo_stack(Document* document);
+
 
 
 

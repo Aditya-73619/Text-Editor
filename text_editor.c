@@ -236,6 +236,13 @@ STATUS start_text_editor(Document* document)
                 printf("Error: Unable to perform undo\n");
         }
 
+        // redo
+        else if(strcmp(command,"redo") == 0){
+            if(redo(document) == e_success)
+                printf("Redo is successful\n");
+            else
+                printf("Error: Unable to perform redo\n");
+        }
 
 
 

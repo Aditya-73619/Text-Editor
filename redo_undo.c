@@ -97,6 +97,11 @@ STATUS undo(Document* document)
 
     HistoryNode* u_temp = document->undo_stack_top;               // pointer pointing to the top of stack
 
+    // save data to redo stack
+    if(save_history_state(document, &document->redo_stack_top) == e_failure){
+        printf("Error: Unable to save Redo state\n");
+        return e_failure;
+    }
 
     // delete current document lines
     LineNode* current = document->first_line;                   // pointer pointing to first line of document
@@ -120,8 +125,8 @@ STATUS undo(Document* document)
     // Restore document lines
     for(int i=0 ; i < u_temp->line_count ; i++)
     {
-        if(insert_line(document, u_temp->lines[i]) == e_failure){
-
+        if(insert_line(document, u_temp->lines[i]) == e_failure)
+        {
             // Delete the document
             LineNode* current = document->first_line;
 
@@ -138,6 +143,9 @@ STATUS undo(Document* document)
             document->last_line = NULL;
             document->cursor_line = NULL;
             document->cur_pos = 0;
+
+            // Remove unnecessary Redo snapshot
+            discard_redo_stack(document);
 
 
             printf("Error: Unable to restore the document\n");
@@ -156,7 +164,7 @@ STATUS undo(Document* document)
     document->cur_pos = u_temp->cursor_pos;
 
 
-    // Remove stack top and move to next node of stack
+    // pop undo stack (Delete top and top = top->next)
     document->undo_stack_top = u_temp->next;                  // Move to the next node
 
     for(int i=0 ; i < u_temp->line_count ; i++)               // free each line
@@ -199,6 +207,117 @@ STATUS save_redo_state(Document* document)
 {
     if(save_history_state(document, &document->redo_stack_top) == e_failure)
         return e_failure;
+
+    return e_success;
+}
+
+
+STATUS redo(Document* document)
+{
+    // if stack is empty
+    if(document->redo_stack_top == NULL){
+        printf("Error: Nothing to redo\n");
+        return e_failure;
+    }
+
+    // save current document state to undo stack
+    if(save_undo_state(document) == e_failure){
+        printf("Error: Unable to save undo state\n");
+        return e_failure;
+    }
+
+    HistoryNode* r_temp = document->redo_stack_top;
+
+    // delete current document lines
+    LineNode* current = document->first_line;
+
+    while(current){
+        LineNode* next = current->next;
+
+        free(current->line);
+        free(current);
+
+        current = next;
+    }
+
+    // Reset all document members
+    document->first_line = NULL;
+    document->last_line = NULL;
+    document->cursor_line = NULL;
+    document->cur_pos = 0;
+
+
+    // Restore lines from redo stack top
+    for(int i=0; i < r_temp->line_count ;i++)
+    {
+        if(insert_line(document, r_temp->lines[i]) == e_failure)
+        {
+            // Delete partially stored document
+            LineNode* current = document->first_line;
+
+            while(current){
+                LineNode* next = current->next;
+
+                free(current->line);
+                free(current);
+
+                current = next;
+            }
+
+            // Reset pointers
+            document->first_line = NULL;
+            document->last_line = NULL;
+            document->cursor_line = NULL;
+            document->cur_pos = 0;
+
+            // Remove unnecessary undo snapshot
+            discard_undo_stack(document);
+
+            printf("Error: Unable to restore the document\n");
+            return e_failure;
+        }
+    }
+
+    // Restore cursor position
+    if(document->first_line != NULL){
+        document->cursor_line = document->first_line;
+
+        for(int i=0; i < r_temp->cursor_line ; i++)
+            document->cursor_line = document->cursor_line->next;
+    }
+
+    document->cur_pos = document->redo_stack_top->cursor_pos;
+
+
+    // pop redo stack (Delete top and top = top->next)
+    document->redo_stack_top = r_temp->next;                    // Move to the next node
+
+    for(int i=0; i < r_temp->line_count ; i++)                  // free each line
+        free(r_temp->lines[i]);
+    
+    free(r_temp->lines);                                        // free 'lines' member
+    free(r_temp);                                               // free node
+
+
+    return e_success;
+}
+
+
+STATUS discard_redo_stack(Document* document)
+{
+    // if stack is empty
+    if(document->redo_stack_top == NULL)
+        return e_failure;
+    
+
+    HistoryNode* r_temp = document->redo_stack_top;
+    document->redo_stack_top = r_temp->next;
+
+    for(int i=0; i < r_temp->line_count ; i++)
+        free(r_temp->lines[i]);
+
+    free(r_temp->lines);
+    free(r_temp);
 
     return e_success;
 }
